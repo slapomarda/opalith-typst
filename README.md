@@ -1,5 +1,7 @@
 # Opalith Typst — University Lecture Notes Template
 
+**English** (this file) · **Italiano** ([README.it.md](README.it.md))
+
 [![Typst](https://img.shields.io/badge/Typst-0.13%2B-239DAD.svg)](https://typst.app/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -11,7 +13,8 @@ It consolidates a clean academic visual hierarchy — giant accent-colored chapt
 
 ## Preview
 
-**[Open the full compiled Demo PDF (`examples/demo.pdf`)](examples/demo.pdf)** — source in [`examples/demo.typ`](examples/demo.typ).
+- **[Open the full English Demo PDF (`examples/demo.pdf`)](examples/demo.pdf)** — source in [`examples/demo.typ`](examples/demo.typ)
+- **[Open the full Italian Demo PDF (`examples/demo-it.pdf`)](examples/demo-it.pdf)** — source in [`examples/demo-it.typ`](examples/demo-it.typ)
 
 | Cover Page | Table of Contents |
 | :---: | :---: |
@@ -55,12 +58,14 @@ It consolidates a clean academic visual hierarchy — giant accent-colored chapt
 ├── template/
 │   └── main.typ            # Minimal starter copied by `typst init @local/opalith:1.0.0`
 ├── examples/
-│   ├── demo.typ            # Full showcase source
-│   └── demo.pdf            # Pre-compiled showcase PDF
+│   ├── demo.typ / demo.pdf       # Full showcase in English
+│   └── demo-it.typ / demo-it.pdf # Full showcase in Italian
 ├── docs/
 │   ├── MACROS.md           # Full options, environments, macros, circuits & plots reference
 │   └── preview/            # Preview images shown in this README
-├── AI_PROMPT.md            # System prompt for LLM-assisted lecture transcription
+├── AI_PROMPT.md            # System prompt for LLM-assisted transcription (English)
+├── AI_PROMPT.it.md         # System prompt for LLM-assisted transcription (Italian)
+├── README.md / README.it.md
 └── LICENSE                 # MIT License
 ```
 
@@ -173,7 +178,7 @@ All environments accept either `#env("Title")[Body]` or `#env[Body]` (untitled):
 
 ## AI-Assisted Note Taking
 
-A dedicated system prompt is available in [`AI_PROMPT.md`](AI_PROMPT.md). It instructs LLMs (Claude, ChatGPT, Gemini) to transcribe raw lecture slides, audio transcripts, or handwritten notes directly into valid Opalith Typst markup, using proper environment hierarchies, Typst math syntax, and `#figplaceholder(...)` tags for missing graphics.
+Dedicated system prompts are available in [`AI_PROMPT.md`](AI_PROMPT.md) (English) and [`AI_PROMPT.it.md`](AI_PROMPT.it.md) (Italian). They instruct LLMs (Claude, ChatGPT, Gemini) to transcribe raw lecture slides, audio transcripts, or handwritten notes directly into valid Opalith Typst markup, using proper environment hierarchies, Typst math syntax, and `#figplaceholder(...)` tags for missing graphics.
 
 ---
 
