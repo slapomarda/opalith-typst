@@ -136,13 +136,14 @@ When modulated pulses propagate across a bandlimited channel, dispersive spreadi
     import draw: *
     draw-axes(
       xmin: -4.2, xmax: 4.2,
-      ymin: -0.35, ymax: 1.3,
+      ymin: -0.35, ymax: 1.4,
       xlabel: [$t / T$],
       ylabel: $g(t)$,
       xticks: ((-4, $-4$), (-3, $-3$), (-2, $-2$), (-1, $-1$), (1, $1$), (2, $2$), (3, $3$), (4, $4$)),
-      yticks: ((1, $1$),),
+      yticks: (),
       show-grid: true,
     )
+    line((-4.2, 1), (4.2, 1), stroke: (paint: luma(225), thickness: 0.4pt, dash: "dotted"))
     plot-area(
       t => if calc.abs(t) < 1e-4 { 1.0 } else { calc.sin(calc.pi * t) / (calc.pi * t) },
       -1, 1,
@@ -158,6 +159,7 @@ When modulated pulses propagate across a bandlimited channel, dispersive spreadi
       circle((k, 0), radius: 0.065, fill: coldef, stroke: none)
     }
     circle((0, 1), radius: 0.065, fill: coldef, stroke: none)
+    content((-0.18, 1.06), text(size: 8.5pt)[$1$], anchor: "south-east")
   }),
   caption: [Ideal Nyquist pulse $g(t) = sinc(t / T)$ with zero-crossings at every non-zero symbol instant $t = m T$.],
 ) <fig:nyquist_sinc>
