@@ -25,14 +25,14 @@ It consolidates a clean academic visual hierarchy — giant accent-colored chapt
 
 ## Key Features
 
-- **Thematic Callout Boxes:** Pre-configured environments for theorems, definitions, lemmas, corollaries, propositions, formulas, remarks, notes, and warnings with floating top-left title badges and subtle tinted backgrounds.
-- **Unified Section Numbering:** Theoretical environments within a section share a single sequential counter (`1.2.1`, `1.2.2`, …) for intuitive referencing, while exercises keep an independent counter.
-- **Dedicated Environments for Exercises, Proofs & Algorithms:** Side-bar callouts (`#ex`, `#exer`), unboxed `#dem` / `#sol` with configurable QED symbols (`hollow`, `square`, `smiley`), and pure-Typst `#algo` pseudocode blocks.
-- **Syntax-Highlighted Code Blocks:** Clean line-numbered code listings with an accent left bar, language badge, and inline code pills.
-- **Built-in STEM Modules:** Namespaced European circuit schematics (`circuits`, built on `@preview/zap`) and Cartesian analytical plotting helpers (`plots`, built on `@preview/cetz`) ready out of the box.
-- **Fail-Safe Placeholders:** `#figplaceholder(...)` drops a clean framed placeholder box for figures to be cropped later from lecture slides without interrupting live note-taking.
-- **Bilingual Support:** Native English (`lang: "en"`) and Italian (`lang: "it"`) localization for all headings, cover metadata, TOC entries, and environment labels.
-- **One-Command Project Scaffolding:** Ships with `typst.toml` (`[template]`) and `install-local.sh`, so you can spin up a new course with `typst init @local/opalith:1.0.0 my-course`.
+- **Callout Boxes:** Clean floating-title boxes for theorems, definitions, lemmas, formulas, notes, and warnings.
+- **Unified Numbering:** Shared section counter for theory (`1.2.1`, `1.2.2`, …), independent counter for exercises.
+- **Exercises, Proofs & Algorithms:** Side-bar `#ex`/`#exer`, unboxed `#dem`/`#sol` (configurable QED), and pure-Typst `#algo` blocks.
+- **Code Listings:** Line-numbered syntax-highlighted blocks with an accent bar and language badge.
+- **STEM Modules:** Built-in European circuits (`circuits`) and Cartesian plots (`plots`).
+- **Live-Note Placeholders:** `#figplaceholder(...)` for figures to crop later without breaking compilation.
+- **Bilingual & Themeable:** English/Italian localization, accent presets, and `#set-accent(...)` mid-document.
+- **Zero-Copy Setup:** Install once via `./install-local.sh` and reuse `@local/opalith:1.0.0` across all courses.
 
 ---
 
@@ -70,7 +70,7 @@ It consolidates a clean academic visual hierarchy — giant accent-colored chapt
 
 ### Prerequisites
 
-Install the [Typst CLI](https://github.com/typst/typst) (**Typst 0.13+** recommended). For the classic LaTeX look, having **New Computer Modern** installed is recommended (otherwise Opalith automatically falls back to Typst's built-in **Libertinus Serif**).
+Use either **[Tinymist](https://myriad-dreamin.github.io/tinymist/)** (VS Code / Neovim extension with live preview) or the **[Typst CLI](https://github.com/typst/typst)** (**0.13+**). Having **New Computer Modern** installed gives the classic LaTeX look; otherwise Opalith falls back automatically to Typst's built-in **Libertinus Serif**.
 
 ### Option A — Local Package + `typst init` (recommended for multiple courses)
 
