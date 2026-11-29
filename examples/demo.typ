@@ -1,5 +1,5 @@
 // examples/demo.typ — Full showcase of Opalith (Typst)
-// Compile from repo root with:  typst compile --root . examples/demo.typ demo.pdf
+// Compile from repo root with:  typst compile --root . examples/demo.typ examples/demo.pdf
 
 #import "../lib.typ": *
 #import "../src/circuits.typ" as cz

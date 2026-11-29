@@ -1,11 +1,10 @@
-// main.typ — Minimal starter document for Opalith (Typst)
-// Compile with:  typst compile main.typ   (or `typst watch main.typ` for live preview)
-// Full manual: README.md · Macro reference: docs/MACROS.md
+// Minimal starter document for Opalith Typst
+// Created automatically via:  typst init @local/opalith:1.0.0 my-course
+// Compile with:               typst compile main.typ   (or `typst watch main.typ`)
 
-#import "lib.typ": *
-// Optional STEM modules (uncomment when needed):
-// #import "src/circuits.typ" as cz
-// #import "src/plots.typ": *
+#import "@local/opalith:1.0.0": *
+// Uncomment to unpack analytical plotting helpers (circuits are available under `circuits`):
+// #import plots: *
 
 #show: opalith.with(
   title: "Course Title",
@@ -38,7 +37,7 @@ Write your notes here. Key terms are #uline[underlined] and important concepts a
 ]
 
 #thm("Name of the Result")[
-  Every continuous-time signal $x(t) in L^2(RR)$ with finite energy satisfies Parseval's identity:
+  Every continuous-time signal $x(t) in cal(L)^2(RR)$ with finite energy satisfies Parseval's identity:
   $ E_x = integral_(-infinity)^(+infinity) |x(t)|^2 dd t = integral_(-infinity)^(+infinity) |X(f)|^2 dd f $
 ]
 

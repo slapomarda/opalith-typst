@@ -6,7 +6,7 @@ Thumbs.db
 *~
 .directory
 
-# Temporary compiled outputs (keep tracked demo.pdf / main.pdf)
+# Temporary files
 *.tmp
 *.bak
 scratch/

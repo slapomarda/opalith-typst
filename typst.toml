@@ -9,4 +9,8 @@ repository = "https://github.com/slapomarda/opalith-typst"
 keywords = ["notes", "lecture-notes", "university", "stem", "academic", "template"]
 categories = ["book", "report"]
 compiler = "0.13.0"
-exclude = ["demo.pdf", "main.pdf", "examples/"]
+exclude = ["examples/", "docs/preview/"]
+
+[template]
+path = "template"
+entrypoint = "main.typ"

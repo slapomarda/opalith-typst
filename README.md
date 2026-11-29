@@ -5,7 +5,21 @@
 
 **Opalith Typst** is the native [Typst](https://typst.app/) successor to [Opalith](https://github.com/slapomarda/opalith) (LaTeX), designed for university lecture notes, study guides, and problem sets in STEM disciplines.
 
-It consolidates a clean academic visual hierarchy — giant accent-colored chapter numbers, light floating-title callout boxes, colored table of contents, crisp code listings, and instant live compilation — into a single portable Typst library ready for STEM coursework.
+It consolidates a clean academic visual hierarchy — giant accent-colored chapter numbers, light floating-title callout boxes, colored table of contents, crisp code listings, and instant live compilation — into a single portable Typst package ready for STEM coursework.
+
+---
+
+## Preview
+
+**[Open the full compiled Demo PDF (`examples/demo.pdf`)](examples/demo.pdf)** — source in [`examples/demo.typ`](examples/demo.typ).
+
+| Cover Page | Table of Contents |
+| :---: | :---: |
+| ![Cover Page](docs/preview/cover.png) | ![Table of Contents](docs/preview/toc.png) |
+
+| Circuits & Callout Boxes | Algorithms & Code Listings |
+| :---: | :---: |
+| ![Circuits and Boxes](docs/preview/circuits.png) | ![Algorithms and Code](docs/preview/code.png) |
 
 ---
 
@@ -14,11 +28,11 @@ It consolidates a clean academic visual hierarchy — giant accent-colored chapt
 - **Thematic Callout Boxes:** Pre-configured environments for theorems, definitions, lemmas, corollaries, propositions, formulas, remarks, notes, and warnings with floating top-left title badges and subtle tinted backgrounds.
 - **Unified Section Numbering:** Theoretical environments within a section share a single sequential counter (`1.2.1`, `1.2.2`, …) for intuitive referencing, while exercises keep an independent counter.
 - **Dedicated Environments for Exercises, Proofs & Algorithms:** Side-bar callouts (`#ex`, `#exer`), unboxed `#dem` / `#sol` with configurable QED symbols (`hollow`, `square`, `smiley`), and pure-Typst `#algo` pseudocode blocks.
-- **Syntax-Highlighted Code Blocks:** Clean line-numbered code listings with an accent left bar, language badge, and inline code pills (no external packages needed).
+- **Syntax-Highlighted Code Blocks:** Clean line-numbered code listings with an accent left bar, language badge, and inline code pills.
 - **Built-in STEM Modules:** Namespaced European circuit schematics (`circuits`, built on `@preview/zap`) and Cartesian analytical plotting helpers (`plots`, built on `@preview/cetz`) ready out of the box.
 - **Fail-Safe Placeholders:** `#figplaceholder(...)` drops a clean framed placeholder box for figures to be cropped later from lecture slides without interrupting live note-taking.
 - **Bilingual Support:** Native English (`lang: "en"`) and Italian (`lang: "it"`) localization for all headings, cover metadata, TOC entries, and environment labels.
-- **Single-Source Local Package:** Ships with `typst.toml` and `install-local.sh` so you can import `@local/opalith:1.0.0` across all your courses without duplicating config files.
+- **One-Command Project Scaffolding:** Ships with `typst.toml` (`[template]`) and `install-local.sh`, so you can spin up a new course with `typst init @local/opalith:1.0.0 my-course`.
 
 ---
 
@@ -26,26 +40,28 @@ It consolidates a clean academic visual hierarchy — giant accent-colored chapt
 
 ```text
 .
-├── typst.toml              # Local Typst package manifest (@local/opalith:1.0.0)
-├── lib.typ                 # Main entrypoint (re-exports template, environments, macros)
-├── main.typ                # Minimal starter document
-├── demo.pdf                # Pre-compiled showcase document
-├── main.pdf                # Pre-compiled starter document
+├── typst.toml              # Package & template manifest (@local/opalith:1.0.0)
+├── lib.typ                 # Main entrypoint (re-exports template, environments, macros, circuits, plots)
 ├── install-local.sh        # Symlinks this repo as @local/opalith:<version>
-├── src/
-│   ├── template.typ        # Core document show-rule, cover, TOC, headers, code blocks
+├── src/                    # Modular library source
+│   ├── template.typ        # Core show-rule, cover page, TOC, headers, code blocks
 │   ├── environments.typ    # Callout boxes, side-bar blocks, proof/sol, algo, figplaceholder
 │   ├── macros.typ          # Unified math operators, sets, differentials, uline, booktable
 │   ├── palette.typ         # Semantic colors & accent presets
 │   ├── i18n.typ            # English / Italian localization
 │   ├── state.typ           # Shared counters & mid-document accent/lang state
-│   ├── circuits.typ        # Optional European circuit components (@preview/zap + cetz)
-│   └── plots.typ           # Optional Cartesian plot helpers (@preview/cetz)
+│   ├── circuits.typ        # European circuit components (@preview/zap + cetz)
+│   └── plots.typ           # Cartesian plot helpers (@preview/cetz)
+├── template/
+│   └── main.typ            # Minimal starter copied by `typst init @local/opalith:1.0.0`
 ├── examples/
-│   └── demo.typ            # Full source for demo.pdf
+│   ├── demo.typ            # Full showcase source
+│   └── demo.pdf            # Pre-compiled showcase PDF
 ├── docs/
-│   └── MACROS.md           # Full options, environments, macros, circuits & plots reference
-└── AI_PROMPT.md            # System prompt for LLM-assisted lecture transcription
+│   ├── MACROS.md           # Full options, environments, macros, circuits & plots reference
+│   └── preview/            # Preview images shown in this README
+├── AI_PROMPT.md            # System prompt for LLM-assisted lecture transcription
+└── LICENSE                 # MIT License
 ```
 
 ---
@@ -54,14 +70,29 @@ It consolidates a clean academic visual hierarchy — giant accent-colored chapt
 
 ### Prerequisites
 
-Install the [Typst CLI](https://github.com/typst/typst) (**Typst 0.13+** recommended). For the classic LaTeX look, having **New Computer Modern** installed is recommended (otherwise Opalith gracefully falls back to Typst's built-in **Libertinus Serif**).
+Install the [Typst CLI](https://github.com/typst/typst) (**Typst 0.13+** recommended). For the classic LaTeX look, having **New Computer Modern** installed is recommended (otherwise Opalith automatically falls back to Typst's built-in **Libertinus Serif**).
 
-### Option A — Use directly in a project
+### Option A — Local Package + `typst init` (recommended for multiple courses)
 
-Clone or copy this repository and import `lib.typ`:
+1. Clone this repository and link it once as a local Typst package:
+   ```bash
+   git clone https://github.com/slapomarda/opalith-typst.git
+   cd opalith-typst
+   ./install-local.sh
+   ```
+2. Create a new course project anywhere on your machine from [`template/main.typ`](template/main.typ):
+   ```bash
+   typst init @local/opalith:1.0.0 my-course
+   cd my-course
+   typst watch main.typ
+   ```
+
+### Option B — Direct import (self-contained project)
+
+Copy or submodule this repository inside your project and import `lib.typ`:
 
 ```typst
-#import "lib.typ": *
+#import "opalith-typst/lib.typ": *
 
 #show: opalith.with(
   title: "Digital Signal Processing",
@@ -97,34 +128,10 @@ Clone or copy this repository and import `lib.typ`:
 ]
 ```
 
-### Option B — Install once as a local Typst package (recommended for multiple courses)
-
-Run the helper script once:
+### Recompiling the Demo
 
 ```bash
-./install-local.sh
-```
-
-Then in any course folder anywhere on your machine, import Opalith without copying any config files:
-
-```typst
-#import "@local/opalith:1.0.0": *
-// STEM modules are already available under `circuits` and `plots`:
-// #import plots: *
-// #circuits.circuit({ import circuits: *; ... })
-```
-
-### Compilation
-
-```bash
-# Single compile
-typst compile main.typ
-
-# Live preview (recompiles in milliseconds on save)
-typst watch main.typ
-
-# Compile the full showcase
-typst compile --root . examples/demo.typ demo.pdf
+typst compile --root . examples/demo.typ examples/demo.pdf
 ```
 
 ---
@@ -146,7 +153,7 @@ Pass options to `#show: opalith.with(...)` (all fields are optional):
 | `toc-depth` | integer (`1`–`4`) | `3` | Maximum heading level shown in the table of contents. |
 | `logo` | `none` or `image(...)` | `none` | Optional university logo rendered at the top of the cover page. |
 
-*Tip: You can change the accent color mid-document using `#set-accent("2E7D32")` (or `#set-accent(accents.green)`).*
+*Tip: You can change the accent color mid-document using `#set-accent("2E7D32")` (or `#set-accent(accents.green)`). For the full list of environments, macros, circuits, and plots, see [`docs/MACROS.md`](docs/MACROS.md).*
 
 ---
 
