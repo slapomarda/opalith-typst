@@ -176,20 +176,18 @@ int main(void) {
 
 ---
 
-## 5. Optional STEM Modules
+## 5. Built-in STEM Modules (`circuits` & `plots`)
 
-These modules live in `src/` and are imported only when needed, keeping core documents 100% dependency-free.
+Both modules are exposed as namespaces via `#import "lib.typ": *` (or `#import "@local/opalith:1.0.0": *`), and can also be imported directly from `src/circuits.typ` / `src/plots.typ`.
 
-### 5.1. European Circuits (`src/circuits.typ`)
+### 5.1. European Circuits (`circuits`)
 
 Wraps `@preview/zap:0.5.0` with custom clean `diode`, compact European DC/AC/dependent `vsource`, compact `isource` with internal arrow, and IEEE triangular `opamp` defaults:
 
 ```typst
-#import "src/circuits.typ" as cz
-
 #align(center)[
-  #cz.circuit({
-    import cz: *
+  #circuits.circuit({
+    import circuits: *
     opamp("oa", (3.5, 0))
     earth("g", "oa.plus")
     resistor("r1", (0, 0.415), "oa.minus", label: $R_1$)
@@ -198,7 +196,7 @@ Wraps `@preview/zap:0.5.0` with custom clean `diode`, compact European DC/AC/dep
 ]
 ```
 
-### 5.2. Analytical Plots (`src/plots.typ`)
+### 5.2. Analytical Plots (`plots`)
 
 Wraps `@preview/cetz:0.5.2` with reusable helpers:
 - `plot-canvas(length: 1cm, body)` — CeTZ canvas wrapper.
@@ -208,7 +206,7 @@ Wraps `@preview/cetz:0.5.2` with reusable helpers:
 - `plot-polygon(points, fill: ..., stroke: ...)` — Closed polygonal region (e.g., spectral triangles/trapezoids).
 
 ```typst
-#import "src/plots.typ": *
+#import plots: *
 
 #align(center, plot-canvas(length: 0.9cm, {
   draw-axes(

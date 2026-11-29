@@ -22,9 +22,8 @@ Generate a complete, self-contained, and compilable `.typ` file using the standa
 
 ```typst
 #import "@local/opalith:1.0.0": *
-// Uncomment if circuits or analytical plots are used:
-// #import "@local/opalith:1.0.0/src/circuits.typ" as cz
-// #import "@local/opalith:1.0.0/src/plots.typ": *
+// Unpack `plots` when analytical plots are used; circuits live under `circuits`:
+// #import plots: *
 
 #show: opalith.with(
   title: "Course Title",

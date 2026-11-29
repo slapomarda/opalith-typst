@@ -5,7 +5,7 @@
 
 **Opalith Typst** is the native [Typst](https://typst.app/) successor to [Opalith](https://github.com/slapomarda/opalith) (LaTeX), designed for university lecture notes, study guides, and problem sets in STEM disciplines.
 
-It consolidates a clean academic visual hierarchy — giant accent-colored chapter numbers, light floating-title callout boxes, colored table of contents, crisp code listings, and instant live compilation — into a single portable Typst library with **zero external dependencies for core documents**.
+It consolidates a clean academic visual hierarchy — giant accent-colored chapter numbers, light floating-title callout boxes, colored table of contents, crisp code listings, and instant live compilation — into a single portable Typst library ready for STEM coursework.
 
 ---
 
@@ -15,7 +15,7 @@ It consolidates a clean academic visual hierarchy — giant accent-colored chapt
 - **Unified Section Numbering:** Theoretical environments within a section share a single sequential counter (`1.2.1`, `1.2.2`, …) for intuitive referencing, while exercises keep an independent counter.
 - **Dedicated Environments for Exercises, Proofs & Algorithms:** Side-bar callouts (`#ex`, `#exer`), unboxed `#dem` / `#sol` with configurable QED symbols (`hollow`, `square`, `smiley`), and pure-Typst `#algo` pseudocode blocks.
 - **Syntax-Highlighted Code Blocks:** Clean line-numbered code listings with an accent left bar, language badge, and inline code pills (no external packages needed).
-- **Optional STEM Modules:** Opt-in European circuit schematics (`src/circuits.typ`, built on `@preview/zap`) and Cartesian analytical plotting helpers (`src/plots.typ`, built on `@preview/cetz`).
+- **Built-in STEM Modules:** Namespaced European circuit schematics (`circuits`, built on `@preview/zap`) and Cartesian analytical plotting helpers (`plots`, built on `@preview/cetz`) ready out of the box.
 - **Fail-Safe Placeholders:** `#figplaceholder(...)` drops a clean framed placeholder box for figures to be cropped later from lecture slides without interrupting live note-taking.
 - **Bilingual Support:** Native English (`lang: "en"`) and Italian (`lang: "it"`) localization for all headings, cover metadata, TOC entries, and environment labels.
 - **Single-Source Local Package:** Ships with `typst.toml` and `install-local.sh` so you can import `@local/opalith:1.0.0` across all your courses without duplicating config files.
@@ -109,9 +109,9 @@ Then in any course folder anywhere on your machine, import Opalith without copyi
 
 ```typst
 #import "@local/opalith:1.0.0": *
-// Optional STEM modules when needed:
-#import "@local/opalith:1.0.0/src/circuits.typ" as cz
-#import "@local/opalith:1.0.0/src/plots.typ": *
+// STEM modules are already available under `circuits` and `plots`:
+// #import plots: *
+// #circuits.circuit({ import circuits: *; ... })
 ```
 
 ### Compilation

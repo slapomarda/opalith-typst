@@ -1,9 +1,9 @@
 // Opalith — University Lecture Notes Typst Template
 // Main entrypoint: `#import "lib.typ": *` (or `#import "@local/opalith:1.0.0": *`)
 //
-// Optional STEM modules (loaded separately so core documents have zero external dependencies):
-//   #import "src/circuits.typ" as cz      // European circuits (zap + cetz)
-//   #import "src/plots.typ": *            // Cartesian plots & curves (cetz)
+// Namespaced STEM modules are also exposed directly (`circuits`, `plots`):
+//   #circuits.circuit({ import circuits: *; ... })
+//   #import plots: *
 
 #import "src/palette.typ": (
   default-accent, boldblue,
@@ -28,3 +28,5 @@
   qquad, quad, enspace, longrightarrow, longleftrightarrow,
   uline, circled, textbfblack, textbfnero, hyper, ct, booktable,
 )
+#import "src/circuits.typ" as circuits
+#import "src/plots.typ" as plots
