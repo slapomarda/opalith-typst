@@ -128,12 +128,6 @@ Copy or submodule this repository inside your project and import `lib.typ`:
 ]
 ```
 
-### Recompiling the Demo
-
-```bash
-typst compile --root . examples/demo.typ examples/demo.pdf
-```
-
 ---
 
 ## Template Options
@@ -153,7 +147,27 @@ Pass options to `#show: opalith.with(...)` (all fields are optional):
 | `toc-depth` | integer (`1`–`4`) | `3` | Maximum heading level shown in the table of contents. |
 | `logo` | `none` or `image(...)` | `none` | Optional university logo rendered at the top of the cover page. |
 
-*Tip: You can change the accent color mid-document using `#set-accent("2E7D32")` (or `#set-accent(accents.green)`). For the full list of environments, macros, circuits, and plots, see [`docs/MACROS.md`](docs/MACROS.md).*
+*Tip: You can change the accent color mid-document using `#set-accent("2E7D32")` (or `#set-accent(accents.green)`).*
+
+---
+
+## Environments & Utilities
+
+All environments accept either `#env("Title")[Body]` or `#env[Body]` (untitled):
+
+| Command | Alias | Style | Counter |
+|---|---|---|---|
+| `#thm`, `#cor`, `#lem`, `#prp`, `#dfn` | `#mlenma` | Tinted floating-title box | Shared per section |
+| `#frm` | — | White box, centered body | Shared per section |
+| `#oss`, `#nt`, `#warn` | `#remark`, `#note` | White box (black / red border) | Shared per section |
+| `#ex` | — | Orange left side-bar | Shared per section |
+| `#exer` | — | Black left side-bar | Independent per section |
+| `#dem`, `#sol` | `#proof` | Unboxed, italic header + QED | Unnumbered |
+| `#algo(...)` | — | Ruled pseudocode block | Per chapter |
+| `#figplaceholder(...)` | — | Dashed missing-figure box | Unnumbered |
+| `#booktable(...)` | — | Publication-style table | — |
+
+**Full reference:** See **[`docs/MACROS.md`](docs/MACROS.md)** for all math macros (`RR`, `FF`, `Lap`, `dv`, `pdv`, `sinc`, `rectop`, `#uline`, `#circled`, `#hyper`), European `circuits`, and Cartesian `plots`. In VS Code / Neovim, **Tinymist** also provides live autocomplete and hover docs for every symbol.
 
 ---
 
