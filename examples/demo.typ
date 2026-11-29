@@ -52,6 +52,8 @@ Sampling represents the fundamental bridge between the continuous physical realm
 $ x[n] defeq x(n T_s), #quad f_s defeq 1 / T_s $
 where $f_s$ is the sampling rate in Hertz. If the conversion process is performed too slowly, high-frequency spectral components alias irreversibly into the baseband, permanently destroying signal fidelity. The central question answered by Harry Nyquist (1928) and formalized by Claude Shannon (1949) is: _what is the minimal sampling frequency required to capture continuous information without irreversible degradation?_
 
+#pagebreak()
+
 #thm("Sampling Theorem (Nyquist-Shannon)")[
   Let $x(t)$ be a continuous-time signal strictly bandlimited to $[-B, B]$. If the sampling frequency $f_s$ satisfies the non-overlapping condition:
   $ f_s >= 2B $ <eq:nyquist_rate>
@@ -114,6 +116,8 @@ where $f_s$ is the sampling rate in Hertz. If the conversion process is performe
   caption: [Frequency-domain representation of periodic sampling without aliasing ($f_s > 2B$).],
 ) <fig:sampling_spectrum>
 
+#pagebreak()
+
 == Inter-Symbol Interference and Nyquist's Criterion <sec:isi_nyquist>
 
 When modulated pulses propagate across a bandlimited channel, dispersive spreading causes adjacent pulse tails to overlap, generating #uline[Inter-Symbol Interference] (ISI).
@@ -126,6 +130,37 @@ When modulated pulses propagate across a bandlimited channel, dispersive spreadi
 #oss("Spectral Efficiency vs. Jitter Sensitivity")[
   The theoretical minimum-bandwidth pulse satisfying @eq:nyquist_isi is the cardinal $sinc$ pulse, achieving $B_min = 1 / (2T) = R_s / 2 " Hz"$. However, because $sinc$ pulses decay as slowly as $1 / t$, small timing offsets or clock jitter induce divergent cumulative ISI series.
 ]
+
+#figure(
+  plot-canvas(length: 1.05cm, {
+    import draw: *
+    draw-axes(
+      xmin: -4.2, xmax: 4.2,
+      ymin: -0.35, ymax: 1.3,
+      xlabel: [$t / T$],
+      ylabel: $g(t)$,
+      xticks: ((-4, $-4$), (-3, $-3$), (-2, $-2$), (-1, $-1$), (1, $1$), (2, $2$), (3, $3$), (4, $4$)),
+      yticks: ((1, $1$),),
+      show-grid: true,
+    )
+    plot-area(
+      t => if calc.abs(t) < 1e-4 { 1.0 } else { calc.sin(calc.pi * t) / (calc.pi * t) },
+      -1, 1,
+      fill: rgb("0055A4").lighten(86%),
+    )
+    plot-fn(
+      t => if calc.abs(t) < 1e-4 { 1.0 } else { calc.sin(calc.pi * t) / (calc.pi * t) },
+      -4.2, 4.2,
+      samples: 180,
+      stroke: (paint: rgb("0055A4"), thickness: 1.5pt),
+    )
+    for k in (-3, -2, -1, 1, 2, 3) {
+      circle((k, 0), radius: 0.065, fill: coldef, stroke: none)
+    }
+    circle((0, 1), radius: 0.065, fill: coldef, stroke: none)
+  }),
+  caption: [Ideal Nyquist pulse $g(t) = sinc(t / T)$ with zero-crossings at every non-zero symbol instant $t = m T$.],
+) <fig:nyquist_sinc>
 
 #ex("Raised Cosine Spectrum")[
   To ensure rapid temporal decay without infinite tails, communication systems employ the *raised cosine* filter with roll-off factor $alpha in [0, 1]$. The total transmission bandwidth is:
@@ -145,19 +180,21 @@ Before an analog signal can be safely converted by an ADC, an analog #uline[anti
   cz.circuit({
     import cz: *
     opamp("oa", (3.8, 0))
-    earth("g", "oa.plus")
+    // Cleanly route non-inverting terminal outside the triangle before grounding
+    wire("oa.plus", (2.5, -0.415), (2.5, -1.05))
+    earth("g", (2.5, -1.05))
     node("in", (-0.6, 0.415), label: $v_"in" (t)$)
     resistor("r1", (-0.6, 0.415), (1.6, 0.415), label: $R_1$)
     wire((1.6, 0.415), "oa.minus")
     node("jn", (1.6, 0.415))
-    wire((1.6, 0.415), (1.6, 1.8))
-    resistor("r2", (1.6, 1.8), (5.3, 1.8), label: $R_2$)
-    wire((5.3, 1.8), (5.3, 0))
-    wire((1.6, 1.8), (1.6, 3.0))
-    capacitor("c1", (1.6, 3.0), (5.3, 3.0), label: $C_1$)
-    wire((5.3, 3.0), (5.3, 1.8))
-    node("jr1", (1.6, 1.8))
-    node("jr2", (5.3, 1.8))
+    wire((1.6, 0.415), (1.6, 1.7))
+    resistor("r2", (1.6, 1.7), (5.3, 1.7), label: $R_2$)
+    wire((5.3, 1.7), (5.3, 0))
+    wire((1.6, 1.7), (1.6, 3.2))
+    capacitor("c1", (1.6, 3.2), (5.3, 3.2), label: $C_1$)
+    wire((5.3, 3.2), (5.3, 1.7))
+    node("jr1", (1.6, 1.7))
+    node("jr2", (5.3, 1.7))
     wire("oa.out", (5.3, 0))
     node("jo", (5.3, 0))
     wire((5.3, 0), (6.2, 0))
@@ -184,6 +221,8 @@ $ W(s) = (V_"out" (s)) / (V_"in" (s)) = -(Z_2(s)) / (Z_1(s)) = -(R_2 parallel 1 
 #nt("Single-Supply DC Biasing")[
   In modern unipolar embedded systems ($0$–$3.3 " V"$ microcontrollers), the non-inverting terminal must be biased at $V_"ref" = V_(D D) / 2 = 1.65 " V"$ via a decoupled resistive voltage divider to center the dynamic range.
 ]
+
+#pagebreak()
 
 == Placeholder for High-Frequency Front-End Schematic
 

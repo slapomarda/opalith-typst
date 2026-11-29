@@ -408,38 +408,39 @@
       footer: context align(center, text(size: 9pt, fill: luma(100), counter(page).display("i"))),
     )[
       #show outline.entry.where(level: 1): it => {
-        v(14pt, weak: true)
+        v(16pt)
         context {
           let acc = opalith-accent.at(it.element.location())
           let ch-num = counter(heading).at(it.element.location()).first()
           link(it.element.location(), block(
             width: 100%,
+            below: 6pt,
             grid(
               columns: (auto, 1fr, auto),
               column-gutter: 8pt,
-              align: (left + bottom, left + bottom, right + bottom),
+              align: (left + horizon, left + horizon, right + horizon),
               box(
                 fill: acc,
                 inset: (x: 10pt, y: 5pt),
                 radius: 0pt,
-                text(fill: white, weight: "bold", size: 10.5pt)[
+                text(fill: white, weight: "bold", size: 11pt)[
                   #t(lang-code, "chapter") #ch-num
                 ]
               ),
               [
                 #set par(justify: false)
-                #text(weight: "bold", fill: acc, size: 10.5pt, it.element.body)
+                #text(weight: "bold", fill: acc, size: 11pt, it.element.body)
                 #h(4pt)
                 #box(width: 1fr, line(length: 100%, stroke: (paint: acc, dash: "dotted", thickness: 0.8pt)))
               ],
-              text(weight: "bold", fill: acc, size: 10pt)[#t(lang-code, "page") #it.page()],
+              text(weight: "bold", fill: acc, size: 10.5pt)[#t(lang-code, "page") #it.page()],
             )
           ))
         }
       }
 
       #show outline.entry.where(level: 2): it => {
-        v(3pt, weak: true)
+        v(5pt)
         link(it.element.location(), pad(left: 1.5em)[
           #text(fill: black, size: 9.5pt)[
             #it.prefix()
@@ -454,7 +455,7 @@
       }
 
       #show outline.entry.where(level: 3): it => {
-        v(1.5pt, weak: true)
+        v(2.5pt)
         link(it.element.location(), pad(left: 3em)[
           #text(fill: luma(90), size: 8.5pt)[
             -- #it.element.body
