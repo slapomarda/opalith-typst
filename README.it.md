@@ -18,11 +18,11 @@ Unisce un'impaginazione accademica pulita — numeri di capitolo giganti nel col
 
 | Copertina | Indice |
 | :---: | :---: |
-| ![Copertina](docs/preview/cover.png) | ![Indice](docs/preview/toc.png) |
+| ![Copertina](docs/preview/it/cover.png) | ![Indice](docs/preview/it/toc.png) |
 
 | Circuiti e Box Teorici | Algoritmi e Listati di Codice |
 | :---: | :---: |
-| ![Circuiti e Box](docs/preview/circuits.png) | ![Algoritmi e Codice](docs/preview/code.png) |
+| ![Circuiti e Box](docs/preview/it/circuits.png) | ![Algoritmi e Codice](docs/preview/it/code.png) |
 
 ---
 
