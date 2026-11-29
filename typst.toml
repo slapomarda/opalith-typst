@@ -1,0 +1,12 @@
+[package]
+name = "opalith"
+version = "1.0.0"
+entrypoint = "lib.typ"
+authors = ["Simone Lapomarda <https://github.com/slapomarda>"]
+license = "MIT"
+description = "A modern, modular Typst template for university STEM lecture notes, study guides, and problem sets."
+repository = "https://github.com/slapomarda/opalith-typst"
+keywords = ["notes", "lecture-notes", "university", "stem", "academic", "template"]
+categories = ["book", "report"]
+compiler = "0.13.0"
+exclude = ["demo.pdf", "main.pdf", "examples/"]

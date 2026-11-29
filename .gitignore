@@ -1,0 +1,12 @@
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.directory
+
+# Temporary compiled outputs (keep tracked demo.pdf / main.pdf)
+*.tmp
+*.bak
+scratch/
