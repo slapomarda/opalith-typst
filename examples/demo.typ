@@ -2,8 +2,7 @@
 // Compile from repo root with:  typst compile --root . examples/demo.typ examples/demo.pdf
 
 #import "../lib.typ": *
-#import "../src/circuits.typ" as cz
-#import "../src/plots.typ": *
+#import plots: *
 
 #show: opalith.with(
   title: "Digital Transmission and Embedded Systems",
@@ -179,8 +178,8 @@ When modulated pulses propagate across a bandlimited channel, dispersive spreadi
 Before an analog signal can be safely converted by an ADC, an analog #uline[anti-aliasing filter] must attenuate spectral noise and high-frequency interferers above the Nyquist frequency $f_s / 2$.
 
 #figure(
-  cz.circuit({
-    import cz: *
+  circuits.circuit({
+    import circuits: *
     opamp("oa", (3.8, 0))
     // Cleanly route non-inverting terminal outside the triangle before grounding
     wire("oa.plus", (2.5, -0.415), (2.5, -1.05))

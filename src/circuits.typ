@@ -128,7 +128,7 @@
 }
 
 /// Wrapper around `zap.circuit` pre-configured with IEEE triangular op-amps.
-/// Inside `body`, run `import cz: *` to access all zap components plus Opalith's custom `diode`, `vsource`, `isource`.
+/// Inside `body`, run `import circuits: *` to access all zap components plus Opalith's custom `diode`, `vsource`, `isource`.
 #let circuit(body) = zap.circuit({
   import zap: set-style
   set-style(opamp: (variant: "ieee"))

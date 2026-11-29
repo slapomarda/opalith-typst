@@ -143,8 +143,8 @@ Use the dedicated Opalith functions:
 
 Never omit figures, block diagrams, circuit schematics, or plots present in the lecture slides.
 
-1. **Analytical Plots:** Recreate them using `src/plots.typ` (`plot-canvas`, `draw-axes`, `plot-fn`, `plot-area`) only if coordinates, domains, and labels can be reproduced faithfully without guessing.
-2. **Circuits:** Use `src/circuits.typ` (`#cz.circuit({ import cz: *; ... })`) for clean European schematics.
+1. **Analytical Plots:** Recreate them using `plots` (`plot-canvas`, `draw-axes`, `plot-fn`, `plot-area`) only if coordinates, domains, and labels can be reproduced faithfully without guessing.
+2. **Circuits:** Use `circuits` (`#circuits.circuit({ import circuits: *; ... })`) for clean European schematics.
 3. **Complex Diagrams & Slides (Missing Images):** Because Typst fails compilation on missing image files, ALWAYS use `#figplaceholder(...)` for figures that have not yet been cropped from slides:
    ```typst
    #figplaceholder("Slide 14: Superheterodyne receiver block diagram with mixer and IF filter")

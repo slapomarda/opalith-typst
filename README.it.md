@@ -65,6 +65,7 @@ Unisce un'impaginazione accademica pulita — numeri di capitolo giganti nel col
 │   └── preview/            # Immagini di anteprima
 ├── AI_PROMPT.md            # Prompt AI per trascrizione appunti (inglese)
 ├── AI_PROMPT.it.md         # Prompt AI per trascrizione appunti (italiano)
+├── README.md / README.it.md
 └── LICENSE                 # Licenza MIT
 ```
 

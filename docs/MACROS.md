@@ -189,7 +189,8 @@ Wraps `@preview/zap:0.5.0` with custom clean `diode`, compact European DC/AC/dep
   #circuits.circuit({
     import circuits: *
     opamp("oa", (3.5, 0))
-    earth("g", "oa.plus")
+    wire("oa.plus", (2.2, -0.415), (2.2, -1.0))
+    earth("g", (2.2, -1.0))
     resistor("r1", (0, 0.415), "oa.minus", label: $R_1$)
     wire("oa.out", (5.0, 0))
   })

@@ -61,7 +61,7 @@ dove $f_s$ è la frequenza di campionamento in Hertz. Se la conversione avviene 
   dove $sinc(u) defeq sin(pi u) / (pi u)$ per $u != 0$ e $sinc(0) = 1$.
 ]
 
-#dem("Dimostrazione Spettrale")[
+#dem("Spettrale")[
   Il campionamento impulsivo ideale si modella moltiplicando $x(t)$ per un pettine di impulsi di Dirac $p(t) = sum_(n=-infinity)^(+infinity) delta(t - n T_s)$:
   $ x_p (t) = x(t) dot sum_(n=-infinity)^(+infinity) delta(t - n T_s) = sum_(n=-infinity)^(+infinity) x(n T_s) delta(t - n T_s) $
   Applicando la proprietà di Fourier che associa al prodotto nel tempo la convoluzione in frequenza, e ricordando che $FF{p(t)} = f_s sum_(k=-infinity)^(+infinity) delta(f - k f_s)$:
