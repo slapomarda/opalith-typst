@@ -61,7 +61,7 @@ where $f_s$ is the sampling rate in Hertz. If the conversion process is performe
   where $sinc(u) defeq sin(pi u) / (pi u)$ for $u != 0$ and $sinc(0) = 1$.
 ]
 
-#dem("Spectral Proof")[
+#dem("Spectral")[
   Ideal impulse sampling can be modeled as the multiplication of $x(t)$ by a periodic Dirac comb $p(t) = sum_(n=-infinity)^(+infinity) delta(t - n T_s)$:
   $ x_p (t) = x(t) dot sum_(n=-infinity)^(+infinity) delta(t - n T_s) = sum_(n=-infinity)^(+infinity) x(n T_s) delta(t - n T_s) $
   Applying the Fourier property that maps a time-domain product to a spectral convolution, and recalling that $FF{p(t)} = f_s sum_(k=-infinity)^(+infinity) delta(f - k f_s)$:
